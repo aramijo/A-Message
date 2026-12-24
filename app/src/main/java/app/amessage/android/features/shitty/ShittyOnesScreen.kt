@@ -1,11 +1,13 @@
 package app.amessage.android.features.shitty
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,15 +17,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.AutoFixHigh
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Restore
+import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -32,7 +36,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -41,9 +44,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -52,11 +57,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.amessage.android.R
 import app.amessage.android.core.common.DateFormatUtils
-import app.amessage.android.core.design.AMessageSpacing
 import app.amessage.android.core.design.AMessageTheme
+import app.amessage.android.core.design.EditorialCard
+import app.amessage.android.core.design.EmptyStatePanel
 import app.amessage.android.core.design.InitialsAvatar
 import app.amessage.android.core.design.SubtleTagPill
-import app.amessage.android.core.localization.BidiUtils
 import app.amessage.android.data.repositories.MessageRepository
 import app.amessage.android.domain.models.Conversation
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -130,7 +135,7 @@ fun ShittyOnesScreen(
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
-        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets.safeDrawing,
+        contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
@@ -154,114 +159,115 @@ fun ShittyOnesScreen(
                     }
                 },
                 actions = {
-                    TextButton(onClick = viewModel::rescan) {
+                    FilledTonalButton(
+                        onClick = viewModel::rescan,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.padding(end = 10.dp)
+                    ) {
                         Icon(Icons.Outlined.AutoFixHigh, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(stringResource(R.string.action_rescan))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(stringResource(R.string.action_rescan), style = MaterialTheme.typography.labelMedium)
                     }
                 }
             )
         }
     ) { padding ->
-        Column(modifier = Modifier.fillMaxSize().padding(padding)) {
-            Surface(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = AMessageSpacing.lg, vertical = 6.dp),
-                shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.surfaceContainer
-            ) {
-                Text(
-                    text = stringResource(R.string.shitty_ones_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = AMessageTheme.semantic.mutedText,
-                    modifier = Modifier.padding(14.dp)
-                )
-            }
-
-            if (state.conversations.isEmpty()) {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(
-                        stringResource(R.string.shitty_ones_empty),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = AMessageTheme.semantic.mutedText
-                    )
-                }
-            } else {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = 24.dp)
+        LazyColumn(
+            modifier = Modifier.fillMaxSize().padding(padding),
+            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            item {
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    items(state.conversations, key = { it.id }) { conv ->
-                        Surface(
-                            onClick = { onOpenConversation(conv.id) },
-                            color = MaterialTheme.colorScheme.background
+                    Row(
+                        modifier = Modifier.padding(14.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            modifier = Modifier.size(34.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = AMessageSpacing.lg, vertical = 12.dp)
-                            ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    InitialsAvatar(label = conv.displayName, size = 42.dp)
-                                    Spacer(modifier = Modifier.width(12.dp))
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.SpaceBetween
-                                        ) {
-                                            Text(
-                                                text = BidiUtils.isolateAuto(conv.displayName),
-                                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis,
-                                                modifier = Modifier.weight(1f)
-                                            )
-                                            Text(
-                                                text = DateFormatUtils.formatConversationTime(conv.lastMessageTimestamp),
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = AMessageTheme.semantic.mutedText
-                                            )
-                                        }
-                                        Spacer(modifier = Modifier.height(2.dp))
-                                        Text(
-                                            text = BidiUtils.isolateAuto(conv.lastMessagePreview),
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = AMessageTheme.semantic.mutedText,
-                                            maxLines = 2,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                    }
-                                }
-                                Spacer(modifier = Modifier.height(8.dp))
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.SpaceBetween
-                                ) {
-                                    val reasonLabel = conv.lastDecisionReason?.takeIf { it.isNotBlank() }
-                                        ?: "Attention: ${conv.attentionScore.toInt()}"
-                                    SubtleTagPill(label = reasonLabel, modifier = Modifier.weight(1f, fill = false))
-                                    Row {
-                                        IconButton(onClick = { viewModel.restore(conv) }, modifier = Modifier.size(36.dp)) {
-                                            Icon(Icons.Outlined.Restore, contentDescription = stringResource(R.string.action_restore), modifier = Modifier.size(18.dp), tint = AMessageTheme.semantic.cherryAccent)
-                                        }
-                                        IconButton(onClick = { viewModel.whitelist(conv) }, modifier = Modifier.size(36.dp)) {
-                                            Icon(Icons.Outlined.VerifiedUser, contentDescription = stringResource(R.string.action_trust), modifier = Modifier.size(18.dp), tint = AMessageTheme.semantic.success)
-                                        }
-                                        IconButton(onClick = { viewModel.delete(conv) }, modifier = Modifier.size(36.dp)) {
-                                            Icon(Icons.Outlined.DeleteOutline, contentDescription = stringResource(R.string.action_delete), modifier = Modifier.size(18.dp), tint = AMessageTheme.semantic.mutedText)
-                                        }
-                                    }
-                                }
-                            }
+                            Icon(Icons.Outlined.Shield, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                         }
-                        HorizontalDivider(
-                            modifier = Modifier.padding(horizontal = 16.dp),
-                            thickness = 0.6.dp,
-                            color = AMessageTheme.semantic.subtleBorder
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Text(
+                            text = stringResource(R.string.shitty_ones_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }
             }
+
+            if (state.conversations.isEmpty()) {
+                item {
+                    EmptyStatePanel(
+                        icon = Icons.Outlined.Shield,
+                        title = stringResource(R.string.shitty_ones_empty),
+                        description = ""
+                    )
+                }
+            } else {
+                items(state.conversations, key = { it.id }) { conv ->
+                    EditorialCard(onClick = { onOpenConversation(conv.id) }) {
+                        Column(modifier = Modifier.padding(16.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                InitialsAvatar(label = conv.displayName, size = 44.dp)
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                        Text(
+                                            text = conv.displayName,
+                                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold, textDirection = TextDirection.ContentOrLtr),
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        Text(
+                                            text = DateFormatUtils.formatConversationTime(conv.lastMessageTimestamp),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = AMessageTheme.semantic.mutedText
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Text(
+                                        text = conv.lastMessagePreview,
+                                        style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.ContentOrLtr),
+                                        color = AMessageTheme.semantic.mutedText,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
+                            Spacer(modifier = Modifier.height(10.dp))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                val reason = conv.lastDecisionReason?.takeIf { it.isNotBlank() } ?: "Attention: ${conv.attentionScore.toInt()}"
+                                SubtleTagPill(label = reason, modifier = Modifier.weight(1f, fill = false))
+                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    IconButton(onClick = { viewModel.restore(conv) }, modifier = Modifier.size(36.dp)) {
+                                        Icon(Icons.Outlined.Restore, contentDescription = stringResource(R.string.action_restore), modifier = Modifier.size(19.dp), tint = MaterialTheme.colorScheme.primary)
+                                    }
+                                    IconButton(onClick = { viewModel.whitelist(conv) }, modifier = Modifier.size(36.dp)) {
+                                        Icon(Icons.Outlined.VerifiedUser, contentDescription = stringResource(R.string.action_trust), modifier = Modifier.size(19.dp), tint = AMessageTheme.semantic.success)
+                                    }
+                                    IconButton(onClick = { viewModel.delete(conv) }, modifier = Modifier.size(36.dp)) {
+                                        Icon(Icons.Outlined.DeleteOutline, contentDescription = stringResource(R.string.action_delete), modifier = Modifier.size(19.dp), tint = AMessageTheme.semantic.mutedText)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            item { Spacer(modifier = Modifier.height(18.dp)) }
         }
     }
 }
