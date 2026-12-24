@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">A Message</string>
+    <string name="app_tagline">پیامک آرام و خلوت. تبلیغات می‌رن توی آشغال‌دونی.</string>
+
+    <!-- Core labels -->
+    <string name="messages_title">پیام‌ها</string>
+    <string name="shitty_ones_title">آشغال‌دونی</string>
+    <string name="shitty_ones_desc">پیامک‌های دارای کلمات مسدودشده، سرشماره‌های تبلیغاتی و کم‌توجه بی‌صدا اینجا ذخیره می‌شن. بدون نوتیفیکیشن، بدون حذف.</string>
+    <string name="shitty_ones_empty">فعلاً توی آشغال‌دونی چیزی نیست.</string>
+    <string name="shitty_ones_count">%1$d پنهان</string>
+
+    <!-- Actions -->
+    <string name="action_back">بازگشت</string>
+    <string name="action_cancel">انصراف</string>
+    <string name="action_close">بستن</string>
+    <string name="action_save">ذخیره</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_restore">برگرداندن به صندوق</string>
+    <string name="action_move_shitty">انتقال به آشغال‌دونی</string>
+    <string name="action_reply">پاسخ</string>
+    <string name="action_forward">فوروارد</string>
+    <string name="action_copy">کپی</string>
+    <string name="action_copy_otp">کپی کد</string>
+    <string name="action_pin">پین</string>
+    <string name="action_unpin">حذف پین</string>
+    <string name="action_mark_read">خوانده شد</string>
+    <string name="action_mark_unread">خوانده نشده</string>
+    <string name="action_send">ارسال</string>
+    <string name="action_schedule">زمان‌بندی</string>
+    <string name="action_search">جستجو</string>
+    <string name="action_compose">پیام جدید</string>
+    <string name="action_sync">همگام‌سازی</string>
+    <string name="action_rescan">فیلتر پیام‌های قبلی</string>
+    <string name="action_continue">ادامه</string>
+    <string name="action_skip">رد شدن</string>
+    <string name="action_done">تأیید</string>
+    <string name="action_add">افزودن</string>
+    <string name="action_whitelist_on">در وایت‌لیست — نوتیفیکیشن می‌دهد</string>
+    <string name="action_whitelist_off">بی‌صدا — خارج از وایت‌لیست</string>
+    <string name="action_grant_role">تنظیم به‌عنوان پیش‌فرض</string>
+    <string name="action_clear_cache">پاک کردن کش</string>
+    <string name="action_export">خروجی پیامک‌ها</string>
+    <string name="action_open_link">باز کردن لینک</string>
+    <string name="action_why">چرا فیلتر شد؟</string>
+    <string name="action_block_sender">بلاک</string>
+    <string name="action_trust">وایت‌لیست</string>
+    <string name="action_create_folder">تگ جدید</string>
+    <string name="action_create_rule">قانون جدید</string>
+    <string name="action_select_all">انتخاب همه</string>
+    <string name="action_clear_selection">لغو</string>
+    <string name="action_star">ستاره</string>
+    <string name="action_unstar">حذف ستاره</string>
+    <string name="action_archive">بایگانی</string>
+    <string name="action_unarchive">خروج از بایگانی</string>
+    <string name="action_not_spam">هرزنامه نیست</string>
+    <string name="action_quarantine">آشغال‌دونی</string>
+    <string name="action_empty_trash">خالی کردن</string>
+    <string name="action_remind">یادآور</string>
+    <string name="action_translate">ترجمه</string>
+    <string name="action_enable">فعال</string>
+    <string name="action_disable">غیرفعال</string>
+    <string name="action_allow">اجازه</string>
+    <string name="action_block">بلاک</string>
+
+    <!-- Inbox -->
+    <string name="filter_all">همه</string>
+    <string name="filter_unread">نخوانده</string>
+    <string name="filter_pinned">پین‌شده</string>
+    <string name="filter_whitelist">وایت‌لیست</string>
+    <string name="filter_otp">رمز یکبارمصرف</string>
+    <string name="filter_personal">شخصی</string>
+    <string name="filter_important">مهم</string>
+    <string name="filter_business">کاری</string>
+    <string name="filter_transactions">بانکی</string>
+    <string name="filter_promotions">تبلیغات</string>
+    <string name="filter_unknown">ناشناس</string>
+    <string name="inbox_unread_summary">%1$d نخوانده</string>
+    <string name="inbox_selected_count">%1$d انتخاب‌شده</string>
+    <string name="inbox_empty_title">پیامی نیست</string>
+    <string name="inbox_empty_desc">برای شروع پیام جدید بنویسید یا از تنظیمات پیامک‌های قبلی را همگام‌سازی کنید.</string>
+    <string name="banner_default_sms_title">اپ پیش‌فرض پیامک نیست</string>
+    <string name="banner_default_sms_body">برای بلاک بی‌صدای پیامک‌های تبلیغاتی، A Message را پیش‌فرض کنید.</string>
+    <string name="banner_sync_success">%1$d پیامک همگام شد</string>
+    <string name="banner_rescan_result">%1$d گفتگو به آشغال‌دونی منتقل شد</string>
+    <string name="banner_archived_title">بایگانی</string>
+
+    <!-- Conversation & Compose -->
+    <string name="conversation_type_message">متن پیام</string>
+    <string name="conversation_search_hint">جستجو در پیام‌ها</string>
+    <string name="conversation_no_messages">سلام!</string>
+    <string name="compose_title">پیام جدید</string>
+    <string name="compose_to_label">به:</string>
+    <string name="compose_recipient_hint">نام یا شماره تلفن</string>
+    <string name="compose_segment_info">%1$d/%2$d پیامک</string>
+    <string name="compose_sim_label">سیم‌کارت %1$d</string>
+    <string name="compose_stickers_title">استیکر</string>
+    <string name="compose_emojis_title">ایموجی</string>
+    <string name="compose_schedule_title">زمان‌بندی ارسال</string>
+    <string name="compose_schedule_15m">۱۵ دقیقه دیگر</string>
+    <string name="compose_schedule_1h">۱ ساعت دیگر</string>
+    <string name="compose_schedule_3h">۳ ساعت دیگر</string>
+    <string name="compose_schedule_tomorrow">فردا صبح</string>
+    <string name="compose_scheduled_ok">پیام زمان‌بندی شد</string>
+    <string name="compose_email_recipient_hint">ایمیل</string>
+    <string name="compose_subject_hint">موضوع</string>
+    <string name="compose_transport_sms">پیامک</string>
+    <string name="compose_transport_email">ایمیل</string>
+    <string name="compose_email_unavailable">فقط پیامک</string>
+    <string name="compose_sms_role_note">تحویل پیامک به اپراتور و آنتن بستگی دارد.</string>
+    <string name="status_pending">در حال ارسال</string>
+    <string name="status_sent">ارسال شد</string>
+    <string name="status_delivered">تحویل شد</string>
+    <string name="status_failed">ناموفق</string>
+    <string name="otp_copied">کد کپی شد</string>
+    <string name="suspicious_link_title">لینک مشکوک</string>
+    <string name="suspicious_link_body">این لینک ممکن است ناامن باشد: %1$s</string>
+    <string name="decision_explanation_title">دلیل فیلتر شدن</string>
+    <string name="decision_source_label">قانون</string>
+    <string name="decision_confidence_label">امتیاز توجه</string>
+    <string name="decision_language_label">زبان</string>
+    <string name="reaction_hint">برای واکنش لمس کنید</string>
+    <string name="reminder_saved">یادآور ثبت شد</string>
+    <string name="reminder_title_prefix">یادآور: %1$s</string>
+    <string name="translate_notice">متن اصلی حفظ می‌شود.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_group_notifications">نوتیفیکیشن (فقط وایت‌لیست)</string>
+    <string name="settings_whitelist_only">فقط وایت‌لیست نوتیفیکیشن بدهد</string>
+    <string name="settings_whitelist_only_desc">بقیه پیام‌ها کاملاً بی‌صدا ذخیره می‌شوند</string>
+    <string name="settings_allow_otp">نوتیفیکیشن برای رمز یکبارمصرف (OTP)</string>
+    <string name="settings_hide_previews">مخفی کردن متن روی صفحه قفل</string>
+    <string name="settings_hide_previews_desc">نمایش فقط نام فرستنده</string>
+
+    <string name="settings_group_filters">فیلتر بلاک ← آشغال‌دونی</string>
+    <string name="settings_blocked_keywords">کلمات مسدودشده</string>
+    <string name="settings_blocked_prefixes">سرشماره‌های مسدودشده</string>
+    <string name="settings_blocked_numbers">شماره‌های بلاک‌شده</string>
+    <string name="settings_add_keyword_hint">کلمه جدید (مثلاً تخفیف، لغو۱۱)</string>
+    <string name="settings_add_prefix_hint">سرشماره (مثلاً 1000، 3000، 5000)</string>
+    <string name="settings_add_number_hint">شماره تلفن</string>
+    <string name="settings_auto_attention">انتقال خودکار چت‌های کم‌توجه</string>
+    <string name="settings_auto_attention_desc">گفتگوهایی که باز نمی‌کنی میرن توی آشغال‌دونی</string>
+    <string name="settings_attention_threshold">آستانه آشغال‌دونی: %1$d</string>
+
+    <string name="settings_group_tags">تگ‌ها</string>
+    <string name="settings_add_tag_hint">نام تگ جدید</string>
+
+    <string name="settings_group_appearance">ظاهر و زبان</string>
+    <string name="settings_theme">پوسته</string>
+    <string name="settings_theme_system">سیستم</string>
+    <string name="settings_theme_light">روشن</string>
+    <string name="settings_theme_dark">تیره</string>
+    <string name="settings_language">زبان</string>
+
+    <string name="settings_group_sms">پیامک و حریم خصوصی</string>
+    <string name="settings_default_sms">اپ پیش‌فرض پیامک</string>
+    <string name="settings_default_sms_active">فعال</string>
+    <string name="settings_default_sms_inactive">غیرفعال</string>
+    <string name="settings_sync_now">همگام‌سازی پیامک‌های گوشی</string>
+    <string name="settings_encryption">رمزگذاری محلی</string>
+    <string name="settings_app_lock">قفل برنامه</string>
+    <string name="settings_app_lock_unavailable">قفل دستگاه تنظیم نشده است</string>
+
+    <string name="settings_group_about">درباره</string>
+    <string name="settings_about_creator">درباره سازنده</string>
+    <string name="settings_buy_coffee">یک قهوه مهمانم کن</string>
+    <string name="settings_buy_coffee_subtitle">حمایت اختیاری از توسعه A Message.</string>
+    <string name="settings_about_app">درباره A Message</string>
+    <string name="creator_attributed">ساخته‌شده توسط %1$s</string>
+    <string name="creator_bio_text">من یه مترجم زبان انگلیسی هستم که در کنارش به سراغ علاقه‌م یعنی برنامه‌نویسی رفتم و هزاران ایده دارم که نمی‌دونم چطوری پیاده کنم. صفحه گیت هابم فعلا خالیه چون همیشه از شروع چیزهای جدید می‌ترسم. می‌تونی برام یه قهوه بگیری که انگیزه بگیرم.</string>
+    <string name="creator_bio_empty">معرفی اضافه نشده است.</string>
+    <string name="creator_links_empty">لینک خارجی تنظیم نشده است.</string>
+    <string name="creator_website">وب‌سایت</string>
+    <string name="support_coming_soon_title">لینک حمایت به‌زودی</string>
+    <string name="support_coming_soon_body">لینک حمایت هنوز در AppConfig تنظیم نشده است.</string>
+    <string name="support_open_external">باز کردن</string>
+    <string name="about_version">نسخه %1$s (%2$d)</string>
+    <string name="about_local_first">فقط پیامک محلی. بدون سرور، بدون ایمیل، بدون آپلود ابری.</string>
+    <string name="about_privacy_unconfigured">فقط محلی؛ لینک سیاست حریم خصوصی تنظیم نشده است.</string>
+
+    <!-- Search -->
+    <string name="search_title">جستجو</string>
+    <string name="search_hint">جستجو در پیامک‌ها</string>
+    <string name="search_unread_only">نخوانده</string>
+    <string name="search_starred_only">ستاره‌دار</string>
+    <string name="search_pinned_only">پین‌شده</string>
+    <string name="search_no_results">نتیجه‌ای پیدا نشد.</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">A Message</string>
+    <string name="onboarding_welcome_desc">پیامک خلوت و مینیمال. تبلیغات بی‌صدا میرن توی آشغال‌دونی و فقط وایت‌لیست نوتیفیکیشن می‌ده.</string>
+    <string name="onboarding_lang_title">زبان</string>
+    <string name="onboarding_theme_title">پوسته</string>
+    <string name="onboarding_role_title">اپ پیش‌فرض پیامک</string>
+    <string name="onboarding_role_desc">برای بی‌صدا و بلاک کردن اسپم قبل از نوتیفیکیشن، اندروید به این دسترسی نیاز دارد.</string>
+    <string name="onboarding_get_started">شروع</string>
+    <string name="onboarding_grant_contacts">اجازه مخاطبین</string>
+    <string name="onboarding_grant_notifications">اجازه نوتیفیکیشن</string>
+    <string name="contacts_trusted_badge">وایت‌لیست</string>
+    <string name="contacts_blocked_badge">بلاک</string>
+    <string name="contacts_title">مخاطبین</string>
+    <string name="contacts_permission_title">مخاطبین</string>
+    <string name="contacts_permission_body">برای نمایش نام مخاطبین اجازه دسترسی بدهید.</string>
+    <string name="contacts_empty">مخاطبی نیست.</string>
+    <string name="contacts_favorites">برگزیده</string>
+    <string name="contacts_all">همه</string>
+    <string name="notif_mode_always">همیشه</string>
+    <string name="notif_mode_silent">بی‌صدا</string>
+    <string name="notif_mode_never">هرگز</string>
+    <string name="nav_inbox">پیام‌ها</string>
+    <string name="nav_folders">تگ‌ها</string>
+    <string name="nav_smart">آشغال‌دونی</string>
+    <string name="nav_contacts">مخاطبین</string>
+    <string name="nav_settings">تنظیمات</string>
+
+    <!-- Notification channels -->
+    <string name="notif_channel_messages">پیام‌ها</string>
+    <string name="notif_channel_messages_desc">نوتیفیکیشن پیامک</string>
+    <string name="notif_channel_important">وایت‌لیست و رمز</string>
+    <string name="notif_channel_important_desc">مخاطبین وایت‌لیست و کدهای تأیید</string>
+    <string name="notif_channel_silent">بی‌صدا</string>
+    <string name="notif_channel_silent_desc">پیامک‌های بلاک و کم‌توجه</string>
+    <string name="notif_channel_reminders">یادآورها</string>
+    <string name="notif_channel_reminders_desc">یادآورهای پیامک</string>
+    <string name="notif_hidden_preview">پیام جدید</string>
+
+    <!-- Lock -->
+    <string name="lock_title">A Message قفل است</string>
+    <string name="lock_subtitle">برای دیدن پیام‌ها قفل را باز کنید</string>
+    <string name="lock_action">باز کردن قفل</string>
+</resources>
