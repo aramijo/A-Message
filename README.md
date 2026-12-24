@@ -1,65 +1,92 @@
 # A Message
 
-> **A thoughtful, intelligent home for your messages.**
+> **Clean, quiet SMS built for calm messaging.**
 
-A Message is a native Android SMS/MMS messaging application with an optional unified email integration boundary, designed with a **Charcoal & Dark Cherry** editorial aesthetic, local-first privacy, multilingual support (English, Persian, Turkish, Arabic), deterministic rule-based filtering, and lightweight on-device intelligence.
+A Message is a native Android **SMS-only** messaging application built with **Kotlin** and **Jetpack Compose**, designed around a **Charcoal & Dark Cherry** palette, local-first encryption, silent spam blocking (`Shitty ones`), Whitelist Only notifications, and full multilingual support (**English**, **Persian**, **Turkish**, **Arabic**).
 
-## Key Capabilities
+## Current Version
 
-- **Native Android SMS/MMS**: Implements the Android Default SMS role (`RoleManager.ROLE_SMS` / `ACTION_CHANGE_DEFAULT`), `SMS_DELIVER`, `WAP_PUSH_DELIVER`, `HeadlessSmsSendService`, real `SmsManager` multipart sending with `SENT`/`DELIVERED` status broadcasts, dual-SIM awareness, drafts, and `sms:`/`smsto:` intents.
-- **Charcoal & Dark Cherry Design System**: Custom Material 3-derived palette built strictly around warm Charcoal (`#171719`–`#55555D`), Warm White (`#FAF9F7`), Soft Gray (`#F0EFED`), and deep Dark Cherry (`#651329`–`#A62649`) — no navy or blue accents. Supports Light, Dark, and System themes.
-- **5-Tab Navigation**: `Inbox`, `Folders`, `Smart`, `Contacts`, `Settings`.
-- **Smart Filtering & Local-First AI**: Strict priority engine (Trusted Sender → Blocked Sender → User Rules → Known Contact → On-Device Classifier → Default Policy). Includes Persian/Arabic/Turkish/Finglish normalization, ReDoS-safe regex with timeouts, OTP extraction, transaction detection, suspicious link warnings, duplicate detection, and local user-correction feedback.
-- **Separate Quarantine & Trash**: Suspicious/filtered messages go to **Quarantine** for review and restoration. User-deleted messages go to **Trash** with configurable retention cleanup via WorkManager.
-- **Encrypted Local Storage**: Room database encrypted with **SQLCipher for Android** using a random 32-byte key wrapped by **Android Keystore** AES-256-GCM.
-- **Localization & RTL**: Complete UI localization for English (LTR), Persian (RTL), Turkish (LTR), and Arabic (RTL) with Unicode bidi isolates for mixed-script text.
-- **Unified Email Boundary**: Clean `EmailProvider` abstraction for Gmail API and Microsoft Graph with OAuth 2.0 + PKCE configuration checks. Never fabricates connections when OAuth client IDs are absent.
-- **Creator & Support**: Inside **Settings**, includes **About the Creator** (*Created by Aram*), **Buy me a coffee** (configurable via `AppConfig.SUPPORT_URL`), and **About A Message**.
+- **Version:** `4.0.0` (`versionCode = 5`)
+- **Package ID:** `app.amessage.android`
+- **Android Support:** `minSdk = 26` (Android 8.0) → `targetSdk = 35` (Android 15)
+- **Download:** Debug/test APK built via `assembleCompactDebug` (~6.8 MB, `arm64-v8a` & `armeabi-v7a`)
 
-## Project Layout
+## Features in v4.0.0
+
+- **Modern One UI-Inspired UI:**
+  - Smooth collapsing viewing-area header (`Messages` / `پیام‌ها` + unread count)
+  - Borderless tonal `24dp` rounded cards on `#F2F2F4` (Light) and OLED Charcoal `#0B0B0D` (Dark)
+  - Curated warm neutral / Dark Cherry contact avatar palette (zero navy/blue)
+  - Safe edge-to-edge `WindowInsets` (`statusBars` + `displayCutout` + `navigationBars` + `ime`) and dynamic Light/Dark system bar icon contrast
+  - Push navigation with horizontal slide transitions (no bulky bottom tab bar)
+- **Adaptive Launcher Icon:** Crisp velvety Dark Cherry gradient background with the Warm Ivory 3-dot speech bubble extracted cleanly inside the Android adaptive icon safe zone (plus full `mdpi`–`xxxhdpi` legacy icons).
+- **Silent Spam Vault (`Shitty ones` / `آشغال‌دونی`):**
+  - Blocked keywords, promotional short-code prefixes (`1000`, `2000`, `3000`, `5000`, `9000`, etc.), blocked numbers, and low-attention threads go silently into **Shitty ones** — zero notifications, zero lost messages.
+  - One-tap **Filter existing SMS** rescans your inbox at any time and rescues any OTP messages mistakenly filtered earlier.
+- **Smart OTP Protection & One-Tap Copy:**
+  - Verification codes bypass prefix/keyword spam rules so login codes are never buried.
+  - Avoids false-positive year matches (e.g., `سال 1406`).
+  - Adds a **Copy code: XXXX** action button directly on the incoming **Android notification** and inside the chat bubble.
+- **Whitelist Only Notifications:** Silent by default — only explicitly whitelisted senders (and optional OTP codes) trigger alerts.
+- **Dual-SIM Awareness:** Clearly shows **`SIM 1` / `SIM 2`** on inbox rows and under every message bubble, with SIM selection when sending.
+- **Rich Messaging Extras:** Emoji reactions (local), emoji/sticker drawer, scheduled SMS via `WorkManager`, in-conversation search, suspicious link warnings, and draft persistence.
+- **Clean Settings with Focused Bottom Sheets:** Tinted rounded icon badges (`TintedIconBadge`) with clean sheets for **Blocked keywords**, **Blocked prefixes**, **Blocked numbers**, **Tags**, **Attention Score threshold**, **Theme**, and **Language**.
+- **Localized Creator & Support (Settings):**
+  - **About the Creator:** *Created by Aram* with localized bio in all 4 languages and GitHub link ([github.com/aramijo](https://github.com/aramijo)).
+  - **Buy me a coffee:** Opens [coffeebede.com/aramijo](https://www.coffeebede.com/aramijo) cleanly in Custom Tabs / external browser.
+- **Encrypted Local Storage:** Room database (v2, lossless `MIGRATION_1_2`) encrypted via **SQLCipher for Android** with an **Android Keystore** AES-256-GCM wrapped passphrase.
+
+## Project Structure
 
 ```text
 app/src/main/java/app/amessage/android/
-  AppConfig.kt             # Creator, support, and optional OAuth config
-  AMessageApp.kt           # Hilt Application + WorkManager + channels
-  MainActivity.kt          # Theme, Biometric app lock, Onboarding, intents
-  core/                    # design, database, security, localization, permissions, preferences, notifications, common
+  AppConfig.kt             # App identity, creator name, GitHub & CoffeeBede URLs
+  AMessageApp.kt           # Hilt Application + WorkManager + notification channels
+  MainActivity.kt          # Theme, dynamic Light/Dark system bar icons, Biometric lock, intents
+  core/
+    common/                # PhoneUtils, TextUtilities (OTP extraction, SMS segments, dates)
+    database/              # Room v2 entities, DAOs, SQLCipher, MIGRATION_1_2
+    design/                # Charcoal & Dark Cherry Theme, InitialsAvatar, TintedIconBadge
+    localization/          # Per-app locale manager (en, fa, tr, ar) & bidi helpers
+    notifications/         # Whitelist Only policy engine & notification Copy OTP action
+    permissions/           # Default SMS RoleManager & runtime permission checks
+    preferences/           # DataStore user preferences
+    security/              # Android Keystore, SQLCipher key provider, BiometricPrompt, logger
   domain/                  # Domain models & built-in category seeds
-  ai/                      # Multilingual normalizer, language detector, spam heuristics, on-device classifier
-  data/                    # SMS/MMS ContentResolver, ContactsContract, RuleEngine, Email boundary, MessageRepository
-  sms/                     # Default SMS receivers, HeadlessSmsSendService, RealSmsSender
-  worker/                  # TrashCleanupWorker, SmsSyncWorker, ReminderNotificationWorker
-  navigation/              # 5-tab Compose NavigationHost
-  features/                # onboarding, inbox, conversation, compose, folders, smart, contacts, search, email, settings, creator
+  ai/                      # Multilingual normalizer, language detector, spam heuristics, classifier
+  data/                    # Telephony SMS/MMS reader, ContactsContract, RuleEngine, MessageRepository
+  sms/                     # SmsDeliverReceiver, MmsWapPushReceiver, HeadlessSmsSendService, RealSmsSender
+  worker/                  # TrashCleanupWorker, SmsSyncWorker, ReminderNotificationWorker, ScheduledSmsWorker
+  navigation/              # Push-navigation Compose NavHost
+  features/
+    onboarding/            # Minimal single-screen welcome setup
+    inbox/                 # One UI collapsing header inbox, filters, tags, swipe actions, SIM badges
+    conversation/          # Modern bubbles, RTL/LTR auto-direction, OTP copy, reactions, stickers, SIMs
+    compose/               # SMS-only compose with phone contact autocomplete & scheduling
+    shitty/                # Shitty ones / آشغال‌دونی silent spam vault
+    settings/              # Modern grouped settings with focused bottom sheets
+    creator/               # About the Creator, Buy me a coffee, About A Message
 ```
 
 ## Build & Install
 
 ```bash
-# Run unit & Room database tests
+# Run automated unit & Room database tests
 ./gradlew testDebugUnitTest
 
-# Build debug APK
-./gradlew assembleDebug
+# Build compact R8-shrunk APK (arm64-v8a & armeabi-v7a)
+./gradlew assembleCompactDebug -Pcompact=true -PcompactAbis=arm64-v8a,armeabi-v7a
+
+# Install via ADB
+adb install -r app/build/outputs/apk/compactDebug/app-compactDebug.apk
 ```
 
-Debug APK output locations:
-- `app/build/outputs/apk/debug/app-debug.apk`
-- `release/A-Message-debug.apk` (copy for easy sideloading)
-
-Install on a connected device with ADB:
-
-```bash
-adb install -r release/A-Message-debug.apk
-```
-
-> **Note:** The generated APK is a **debug APK** intended for personal testing on your Android device. It is not signed for Google Play Store release.
+> **Android 15/16 sideload note:** If Android shows *"App was denied access to be default SMS app"*, open **Settings → Apps → A Message → ⋮ → Allow restricted settings**, confirm with your PIN/fingerprint, then set A Message as the default SMS app.
 
 ## Documentation
 
-- [BUILD_STATUS.md](BUILD_STATUS.md) — Current build, test, and APK verification summary
-- [ARCHITECTURE.md](ARCHITECTURE.md) — Technical architecture and data flow
-- [TESTING.md](TESTING.md) — Automated tests and physical-device test checklist
-- [PRIVACY_AND_PERMISSIONS.md](PRIVACY_AND_PERMISSIONS.md) — Encryption guarantees, permissions, and data control
-- [EMAIL_SETUP.md](EMAIL_SETUP.md) — Configuring Gmail & Microsoft OAuth 2.0 PKCE
-- [APP_CONFIGURATION.md](APP_CONFIGURATION.md) — Updating creator details, support link, and defaults
+- [BUILD_STATUS.md](BUILD_STATUS.md) — Current `v4.0.0` build, test results, and APK verification
+- [ARCHITECTURE.md](ARCHITECTURE.md) — Technical architecture and filtering pipeline
+- [TESTING.md](TESTING.md) — Automated tests and physical-device checklist
+- [PRIVACY_AND_PERMISSIONS.md](PRIVACY_AND_PERMISSIONS.md) — Encryption details and permissions
+- [APP_CONFIGURATION.md](APP_CONFIGURATION.md) — Creator attribution, bio localization, and support URL

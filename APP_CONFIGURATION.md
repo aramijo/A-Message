@@ -1,34 +1,19 @@
 # App Configuration — A Message
 
-All creator, support, policy, and optional OAuth configuration lives in a single file:
+Brand, creator, and support configuration lives in two places:
 
-`app/src/main/java/app/amessage/android/AppConfig.kt`
+1. **`app/src/main/java/app/amessage/android/AppConfig.kt`** — identity, links, and policy defaults.
+2. **`app/src/main/res/values*/strings.xml`** — localized creator bio (`creator_bio_text`) for English, Persian, Turkish, and Arabic.
 
-## Creator Attribution (Settings → About the Creator)
+## Current Settings
 
-| Constant | Default | Purpose |
+| Setting | Value | Where |
 | --- | --- | --- |
-| `CREATOR_DISPLAY_NAME` | `"Aram"` | Displayed as **Created by Aram** |
-| `CREATOR_BIO` | `""` | Optional short creator biography |
-| `CREATOR_WEBSITE_URL` | `""` | Optional `https://` website link |
-| `CREATOR_SOCIAL_URLS` | `emptyMap()` | Optional map of `"Label" to "https://..."` links |
+| `APP_NAME` | `"A Message"` | `AppConfig.kt` |
+| `CREATOR_DISPLAY_NAME` | `"Aram"` | `AppConfig.kt` |
+| `CREATOR_BIO` | `""` (uses localized `R.string.creator_bio_text`) | `AppConfig.kt` + `strings.xml` |
+| `CREATOR_SOCIAL_URLS["GitHub"]` | `"https://github.com/aramijo"` | `AppConfig.kt` |
+| `SUPPORT_URL` | `"https://www.coffeebede.com/aramijo"` | `AppConfig.kt` |
+| `DEFAULT_TRASH_RETENTION_DAYS` | `30` | `AppConfig.kt` |
 
-No surname, company, biography, website, or social handles are invented.
-
-## Support / Buy me a coffee (Settings → Buy me a coffee)
-
-| Constant | Default | Purpose |
-| --- | --- | --- |
-| `SUPPORT_URL` | `""` | Valid `https://` URL opened safely in Custom Tabs |
-
-When `SUPPORT_URL` is empty or invalid, tapping **Buy me a coffee** shows a friendly **"Support link coming soon"** dialog rather than opening a broken link.
-
-## Optional Email OAuth 2.0 (Public Client IDs Only)
-
-| Constant | Default | Purpose |
-| --- | --- | --- |
-| `EMAIL_GMAIL_CLIENT_ID` | `""` | Google OAuth 2.0 Android/PKCE client ID |
-| `EMAIL_MICROSOFT_CLIENT_ID` | `""` | Microsoft Entra ID / Graph public client ID |
-| `EMAIL_REDIRECT_URI` | `"app.amessage.android://oauth2redirect"` | OAuth redirect URI |
-
-Never commit private client secrets or API keys into `AppConfig.kt` or version control.
+If `CREATOR_BIO` is left empty, the **About the Creator** screen automatically displays the localized biography matching the user's selected app language (`en`, `fa`, `tr`, `ar`).

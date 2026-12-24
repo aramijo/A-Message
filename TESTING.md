@@ -1,49 +1,47 @@
 # Testing Guide — A Message
 
-## Automated JVM & Robolectric Tests
+## Automated Tests
 
-Run all automated tests with:
+Run all automated JVM and Robolectric database tests with:
 
 ```bash
 ./gradlew testDebugUnitTest
 ```
 
-### Covered in `FilteringAndAiTest.kt`
-- Trusted sender precedence over blocklists, rules, and spam keywords
-- Blocked sender routing to Quarantine (never silently deleted)
-- Rule priority ordering and `AND`/`OR` condition evaluation
-- Wildcard number patterns (`500*`)
-- Regex safety (nested quantifier ReDoS rejection, max length, timeout execution)
-- Persian normalization (Yeh/Kaf unification, ZWNJ half-space, Persian digits)
-- Arabic normalization (diacritics/tashkeel removal, Alef/Teh Marbuta/Yeh/Kaf, Arabic-Indic digits)
-- Turkish normalization (`İ`/`I` dotted/dotless casing and ASCII folding)
-- Language detection for English, Persian, Turkish, Arabic, Finglish, and mixed-script text
-- Multilingual OTP extraction (English, Persian, Turkish, Arabic digits)
-- On-device classifier (OTP, scam/phishing quarantine, known contact protection)
-- Suspicious link analyzer (shorteners, unencrypted HTTP, safe HTTPS) and duplicate detector
-- `NotificationPolicyEngine` (Quarantine suppression, Sleep profile, OTP override, trusted override)
-- `PhoneUtils` matching, initials, and GSM-7/UCS-2 SMS segment estimation
-- `AppConfig` creator (`Aram`), empty support URL check, and honest unconfigured email/cloud AI boundaries
+### Latest Result (`v4.0.0`): **20 / 20 passed**
 
-### Covered in `DatabaseTest.kt` (Robolectric + In-Memory Room)
+#### `FilteringAndAiTest.kt` (16 tests)
+- Trusted/whitelisted sender precedence over blocklists, rules, and spam keywords
+- Blocked sender routing silently to `Shitty ones` (never deleted)
+- Rule priority ordering and `AND`/`OR` conditions
+- Wildcard number patterns (`500*`)
+- ReDoS-safe regex validation and timeout execution
+- Persian normalization (Yeh/Kaf, ZWNJ half-space, Persian digits)
+- Arabic normalization (diacritics/tashkeel, Alef/Teh Marbuta/Yeh/Kaf, Arabic-Indic digits)
+- Turkish normalization (`İ`/`I` dotted/dotless casing and ASCII folding)
+- Language detection (English, Persian, Turkish, Arabic, Finglish, mixed-script)
+- Multilingual OTP extraction (English, Persian, Turkish, Arabic)
+- **Blocked Persian keyword (`لغو۱۱`) & prefix (`3000`) routing to `Shitty ones`**
+- **OTP bypass of prefix blocking (`CODE: 9363` from `+9830001266`)**
+- **False-positive year rejection (`سال 1406` is NOT treated as an OTP)**
+- Classifier heuristics (OTP, scam/phishing quarantine, known contact protection)
+- Suspicious link analyzer and duplicate detector
+- `NotificationPolicyEngine` (Whitelist Only mode, OTP toggle, Quarantine suppression)
+- `PhoneUtils` matching, initials, and GSM-7/UCS-2 SMS segment estimation
+- `AppConfig` verification (`Aram`, CoffeeBede URL, GitHub URL)
+
+#### `DatabaseTest.kt` (4 Robolectric + Room tests)
 - Idempotent deduplication via unique `dedupKey`
 - Independent Quarantine and Trash restore flows
 - Room search by content and starred flag
 - Trash retention purge deleting only expired records
 
-## Manual Physical-Device Checklist (Requires SIM / Android Phone)
+## Physical-Device Verification Checklist
 
-Automated sandbox tests cannot verify live carrier radio behavior. After installing `release/A-Message-debug.apk`:
-
-1. Cold launch & complete onboarding (try English, Persian RTL, Turkish, Arabic RTL).
-2. Accept and decline the Default SMS role; confirm the Inbox banner appears when declined.
-3. Grant/deny Contacts and Notifications permissions; confirm the app remains usable when denied.
-4. Sync existing SMS from device; verify zero duplicates on repeated sync.
-5. Send/receive SMS using a controlled test number; verify `PENDING → SENT/DELIVERED` status (or `FAILED` in airplane mode).
-6. Test dual-SIM picker if the device has two active SIMs.
-7. Verify Light, Dark (Charcoal + Dark Cherry), and System themes.
-8. Verify Quarantine restore (*Not spam*) and Trash restore independently.
-9. Verify **Settings → About the Creator** displays *Created by Aram*.
-10. Verify **Settings → Buy me a coffee** shows *Support link coming soon* when `SUPPORT_URL` is empty.
-11. Restart the app and device; confirm local data and scheduled Trash cleanup persist.
-12. Test TalkBack labels, large font scaling, and small screen layouts.
+1. Confirm adaptive launcher icon renders crisply with Dark Cherry gradient and Warm Ivory 3-dot bubble (zero white corners).
+2. Check Light Mode and Dark Mode (OLED Charcoal) — verify clock/signal/battery icons are dark in Light Mode and white in Dark Mode.
+3. Verify collapsing `Messages` header, punch-hole camera clearance, and bottom composer spacing above the gesture bar.
+4. Confirm `SIM 1` / `SIM 2` badges appear on Inbox rows and under message bubbles.
+5. Verify **Settings → Filter existing SMS** rescues OTP codes from `Shitty ones` and moves promo SMS silently.
+6. Verify incoming OTP notification shows a working **Copy code: XXXX** button.
+7. Verify **About the Creator** displays the bio in English when set to English, and Persian when set to Persian, with working **CoffeeBede** and **GitHub** links.
